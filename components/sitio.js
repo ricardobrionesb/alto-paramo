@@ -14,18 +14,21 @@ export const experiencia = [
 ];
 
 export const boton =
-  "m-1.5 inline-block rounded-[3px] border px-8 py-3.5 font-semibold hover:border-dorado";
+  "inline-block rounded-[3px] border px-8 py-3.5 font-semibold hover:border-dorado";
 export const bloque = "py-[68px] sm:py-[104px]";
 
 export function Cabecera() {
   return (
     <header className="top-0 z-10 border-b border-[#333] bg-carbon text-calido sm:sticky">
       <div className="ancho flex min-h-[72px] flex-wrap items-center justify-between gap-4 py-2">
-        <Link href="/" className="flex items-center gap-3 font-serif text-[1.6rem] italic">
+        <Link href="/" className="flex items-center gap-3">
           <img src="/img/montana.svg" alt="" width="54" height="36" />
-          Alto Páramo
+          <span>
+            <span className="block font-serif text-[1.6rem] italic leading-none">Alto Páramo Limitada</span>
+            <span className="block text-base leading-snug text-dorado">Inversiones y Asesorías</span>
+          </span>
         </Link>
-        <nav aria-label="Principal" className="flex flex-wrap gap-x-[18px] text-base sm:gap-x-7 sm:text-[1.05rem]">
+        <nav aria-label="Principal" className="flex flex-wrap gap-x-3.5 text-base sm:gap-x-7 sm:text-[1.05rem]">
           {menu.map(([href, texto]) => (
             <Link key={href} href={href} className="py-2 hover:text-dorado">
               {texto}
@@ -39,8 +42,11 @@ export function Cabecera() {
 
 export function Pie() {
   return (
-    <footer className="bg-carbon py-10 text-center text-base text-[#bcb9b0]">
-      <div className="ancho">Alto Páramo Limitada · Inversiones y Asesorías · Región de O&apos;Higgins, Chile</div>
+    <footer className="border-t border-[#333] bg-carbon py-10 text-base text-[#bcb9b0]">
+      <div className="ancho flex flex-wrap justify-between gap-x-8 gap-y-2">
+        <p>Alto Páramo Limitada, Inversiones y Asesorías</p>
+        <p>Región de O&apos;Higgins, Chile</p>
+      </div>
     </footer>
   );
 }
@@ -56,13 +62,10 @@ export function TituloPagina({ titulo, children }) {
   );
 }
 
-export function Encabezado({ sobretitulo, titulo, children, oscuro = false }) {
+export function Encabezado({ titulo, children, oscuro = false }) {
   return (
     <>
-      <p className={`mb-2.5 text-base font-semibold ${oscuro ? "text-dorado" : "text-dorado-oscuro"}`}>
-        {sobretitulo}
-      </p>
-      <h2 className="mb-5 max-w-[28ch] text-balance text-[clamp(2.1rem,4vw,3.2rem)]">{titulo}</h2>
+      <h2 className="mb-5 max-w-[24ch] text-balance text-[clamp(2.1rem,4vw,3.2rem)]">{titulo}</h2>
       <p className={`mb-14 max-w-[62ch] ${oscuro ? "text-claro" : "text-suave"}`}>{children}</p>
     </>
   );
@@ -83,7 +86,7 @@ export function Rejilla({ elementos, columnas, oscuro = false }) {
 
 export function Invitacion() {
   return (
-    <section className={`${bloque} bg-calido text-center`}>
+    <section className={`${bloque} bg-calido`}>
       <div className="ancho">
         <h2 className="mb-6 text-balance text-[clamp(2.1rem,4vw,3.2rem)]">Conversemos sobre tu negocio</h2>
         <Link href="/#contacto" className={`${boton} border-carbon bg-carbon text-calido`}>

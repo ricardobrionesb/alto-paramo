@@ -23,7 +23,7 @@ export default function Nosotros() {
 
         <section className={bloque}>
           <div className="ancho">
-            <Encabezado sobretitulo="Trayectoria" titulo="Experiencia en empresas, negocios propios y aulas">
+            <Encabezado titulo="Experiencia en empresas, negocios propios y aulas">
               Más de 13 años en control de gestión, finanzas corporativas y contraloría, con reporte a directorio y
               gestión de equipos.
             </Encabezado>
@@ -33,7 +33,7 @@ export default function Nosotros() {
 
         <section className={`${bloque} bg-carbon text-calido`}>
           <div className="ancho">
-            <Encabezado sobretitulo="Nuestra forma de trabajar" titulo="Lo que puedes esperar" oscuro>
+            <Encabezado titulo="Lo que puedes esperar" oscuro>
               Tres compromisos que mantenemos en cada encargo.
             </Encabezado>
             <Rejilla elementos={forma} columnas="md:grid-cols-3" oscuro />
