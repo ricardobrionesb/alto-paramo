@@ -5,3 +5,6 @@ out/
 .env*
 *.log
 next-env.d.ts
+
+# Documentos internos (no publicar sin confirmar)
+documentos/
