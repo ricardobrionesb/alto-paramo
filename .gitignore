@@ -8,3 +8,6 @@ next-env.d.ts
 
 # Documentos internos (no publicar sin confirmar)
 documentos/
+
+# Notas internas de trabajo (quedan solo en este equipo)
+CLAUDE.md
