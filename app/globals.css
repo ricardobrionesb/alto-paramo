@@ -1,0 +1,37 @@
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+
+@theme {
+  --color-carbon: #1f1f1f;
+  --color-calido: #f4f2ec;
+  --color-suave: #4a4a47;
+  --color-claro: #d6d3ca;
+  --color-linea: #dcd8cd;
+  --color-dorado: #b09a48;        /* sobre fondo oscuro */
+  --color-dorado-oscuro: #6f5e1f; /* texto sobre fondo claro */
+}
+
+@theme inline {
+  --font-serif: var(--fuente-serif), Georgia, serif;
+  --font-sans: var(--fuente-sans), "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { @apply bg-white font-sans text-[1.1875rem] leading-[1.65] text-carbon; }
+  h1, h2, h3 { @apply font-serif font-medium leading-[1.12]; }
+  :focus-visible { outline: 3px solid var(--color-dorado); outline-offset: 3px; }
+
+  @media (max-width: 640px) {
+    html { scroll-padding-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@utility ancho {
+  width: min(1120px, 100% - 40px);
+  margin-inline: auto;
+}
