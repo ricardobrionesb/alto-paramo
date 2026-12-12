@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Cabecera, Pie, Encabezado, experiencia, boton, bloque } from "../components/sitio";
 import { Montana } from "../components/montana";
+import FormularioContacto from "../components/formulario-contacto";
 
 const publicos = [
   ["Emprendedores", "Tienes una idea o un negocio joven y necesitas saber si funciona, cuánto requiere y dónde conseguirlo."],
@@ -131,13 +132,12 @@ export default function Inicio() {
 
         <section id="contacto" className={`${bloque} bg-calido`}>
           <div className="ancho">
-            <h2 className="mb-5 text-balance text-[clamp(2.1rem,4vw,3.2rem)]">Cuéntanos en qué está tu negocio</h2>
-            <p className="mb-8 max-w-[62ch] text-suave">
-              La primera conversación sirve para entender tu necesidad y ver si podemos ayudar.
+            <h2 className="mb-5 text-balance text-[clamp(2.1rem,4vw,3.2rem)]">Escríbenos</h2>
+            <p className="mb-10 max-w-[62ch] text-suave">
+              Cuéntanos en qué está tu negocio. La primera conversación sirve para entender tu necesidad y ver si
+              podemos ayudar.
             </p>
-            <p className="inline-block border border-dashed border-dorado-oscuro px-5 py-3 text-base">
-              Versión de prueba: el formulario, WhatsApp y el correo se activarán en las próximas etapas.
-            </p>
+            <FormularioContacto />
           </div>
         </section>
       </main>

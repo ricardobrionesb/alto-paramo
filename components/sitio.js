@@ -45,7 +45,12 @@ export function Pie() {
     <footer className="border-t border-[#333] bg-carbon py-10 text-base text-[#bcb9b0]">
       <div className="ancho flex flex-wrap justify-between gap-x-8 gap-y-2">
         <p>Alto Páramo Limitada, Inversiones y Asesorías</p>
-        <p>Región de O&apos;Higgins, Chile</p>
+        <p>
+          Región de O&apos;Higgins, Chile ·{" "}
+          <Link href="/privacidad" className="underline underline-offset-4 hover:text-dorado">
+            Privacidad
+          </Link>
+        </p>
       </div>
     </footer>
   );
