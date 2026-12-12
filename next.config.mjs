@@ -16,7 +16,21 @@ const nextConfig = {
   turbopack: { root: import.meta.dirname },
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: cabeceras }];
+    return [
+      { source: "/:path*", headers: cabeceras },
+      // Excepción: la presentación puede mostrarse dentro de /presentacion (mismo sitio), nunca en sitios ajenos.
+      // Si dos reglas fijan la misma cabecera, Next.js usa la última.
+      {
+        source: "/slides.html",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'",
+          },
+        ],
+      },
+    ];
   },
 };
 
